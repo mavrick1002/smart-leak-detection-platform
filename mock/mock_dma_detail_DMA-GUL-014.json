@@ -1,0 +1,717 @@
+{
+  "dma": {
+    "dma_id": "DMA-GUL-014",
+    "name": "Mohammadpur Beribadh",
+    "zone_code": "GUL",
+    "centroid_lat": 23.7563,
+    "centroid_lon": 90.3689,
+    "population_est": 42000,
+    "pipe_km_est": 18.2,
+    "parent_dma_id": null
+  },
+  "metrics": [
+    {
+      "ts": "2025-10-31T00:00:00Z",
+      "metered_consumption_kl": 671.3,
+      "night_flow_kl_h": 18.66,
+      "inflow_kl": 706.1,
+      "apparent_loss_kl": 34.8,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-01T00:00:00Z",
+      "metered_consumption_kl": 685.5,
+      "night_flow_kl_h": 17.9,
+      "inflow_kl": 721.5,
+      "apparent_loss_kl": 36.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-02T00:00:00Z",
+      "metered_consumption_kl": 691.5,
+      "night_flow_kl_h": 18.06,
+      "inflow_kl": 728.2,
+      "apparent_loss_kl": 36.7,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-03T00:00:00Z",
+      "metered_consumption_kl": 702.8,
+      "night_flow_kl_h": 18.21,
+      "inflow_kl": 737.6,
+      "apparent_loss_kl": 34.8,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-04T00:00:00Z",
+      "metered_consumption_kl": 710.3,
+      "night_flow_kl_h": 17.69,
+      "inflow_kl": 749.6,
+      "apparent_loss_kl": 39.3,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-05T00:00:00Z",
+      "metered_consumption_kl": 699.1,
+      "night_flow_kl_h": 19.31,
+      "inflow_kl": 735.0,
+      "apparent_loss_kl": 35.9,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-06T00:00:00Z",
+      "metered_consumption_kl": 708.4,
+      "night_flow_kl_h": 17.68,
+      "inflow_kl": 748.4,
+      "apparent_loss_kl": 40.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-07T00:00:00Z",
+      "metered_consumption_kl": 677.6,
+      "night_flow_kl_h": 18.79,
+      "inflow_kl": 717.8,
+      "apparent_loss_kl": 40.2,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-08T00:00:00Z",
+      "metered_consumption_kl": 693.8,
+      "night_flow_kl_h": 18.31,
+      "inflow_kl": 729.5,
+      "apparent_loss_kl": 35.7,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-09T00:00:00Z",
+      "metered_consumption_kl": 703.2,
+      "night_flow_kl_h": 18.31,
+      "inflow_kl": 740.2,
+      "apparent_loss_kl": 37.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-10T00:00:00Z",
+      "metered_consumption_kl": 708.7,
+      "night_flow_kl_h": 17.86,
+      "inflow_kl": 752.8,
+      "apparent_loss_kl": 44.1,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-11T00:00:00Z",
+      "metered_consumption_kl": 701.2,
+      "night_flow_kl_h": 18.2,
+      "inflow_kl": 734.8,
+      "apparent_loss_kl": 33.6,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-12T00:00:00Z",
+      "metered_consumption_kl": 702.8,
+      "night_flow_kl_h": 18.39,
+      "inflow_kl": 731.6,
+      "apparent_loss_kl": 28.8,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-13T00:00:00Z",
+      "metered_consumption_kl": 697.7,
+      "night_flow_kl_h": 17.73,
+      "inflow_kl": 727.7,
+      "apparent_loss_kl": 30.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-14T00:00:00Z",
+      "metered_consumption_kl": 669.8,
+      "night_flow_kl_h": 18.03,
+      "inflow_kl": 701.0,
+      "apparent_loss_kl": 31.2,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-15T00:00:00Z",
+      "metered_consumption_kl": 703.0,
+      "night_flow_kl_h": 18.06,
+      "inflow_kl": 739.0,
+      "apparent_loss_kl": 36.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-16T00:00:00Z",
+      "metered_consumption_kl": 707.1,
+      "night_flow_kl_h": 18.03,
+      "inflow_kl": 740.5,
+      "apparent_loss_kl": 33.4,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-17T00:00:00Z",
+      "metered_consumption_kl": 899.2,
+      "night_flow_kl_h": 18.41,
+      "inflow_kl": 727.3,
+      "apparent_loss_kl": -171.9,
+      "data_quality_flags": [
+        "billing_batch"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-18T00:00:00Z",
+      "metered_consumption_kl": 699.1,
+      "night_flow_kl_h": 17.82,
+      "inflow_kl": 740.2,
+      "apparent_loss_kl": 41.1,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-19T00:00:00Z",
+      "metered_consumption_kl": 709.5,
+      "night_flow_kl_h": 18.2,
+      "inflow_kl": 743.9,
+      "apparent_loss_kl": 34.4,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-20T00:00:00Z",
+      "metered_consumption_kl": 701.2,
+      "night_flow_kl_h": 18.27,
+      "inflow_kl": 734.2,
+      "apparent_loss_kl": 33.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-21T00:00:00Z",
+      "metered_consumption_kl": 680.7,
+      "night_flow_kl_h": 19.09,
+      "inflow_kl": 718.3,
+      "apparent_loss_kl": 37.6,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-22T00:00:00Z",
+      "metered_consumption_kl": 690.6,
+      "night_flow_kl_h": 18.8,
+      "inflow_kl": 730.0,
+      "apparent_loss_kl": 39.4,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-23T00:00:00Z",
+      "metered_consumption_kl": 696.6,
+      "night_flow_kl_h": 18.26,
+      "inflow_kl": 728.4,
+      "apparent_loss_kl": 31.8,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-24T00:00:00Z",
+      "metered_consumption_kl": 687.4,
+      "night_flow_kl_h": 17.9,
+      "inflow_kl": 722.0,
+      "apparent_loss_kl": 34.6,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-25T00:00:00Z",
+      "metered_consumption_kl": 712.0,
+      "night_flow_kl_h": 17.48,
+      "inflow_kl": 747.4,
+      "apparent_loss_kl": 35.4,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-26T00:00:00Z",
+      "metered_consumption_kl": 710.7,
+      "night_flow_kl_h": 17.45,
+      "inflow_kl": 748.3,
+      "apparent_loss_kl": 37.6,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-27T00:00:00Z",
+      "metered_consumption_kl": 710.1,
+      "night_flow_kl_h": 17.97,
+      "inflow_kl": 738.9,
+      "apparent_loss_kl": 28.8,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "generated",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-28T00:00:00Z",
+      "metered_consumption_kl": 700.0,
+      "night_flow_kl_h": 18.2,
+      "inflow_kl": 735.0,
+      "apparent_loss_kl": 35.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "sample",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-29T00:00:00Z",
+      "metered_consumption_kl": 705.0,
+      "night_flow_kl_h": 19.1,
+      "inflow_kl": 747.0,
+      "apparent_loss_kl": 42.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "sample",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-11-30T00:00:00Z",
+      "metered_consumption_kl": 704.0,
+      "night_flow_kl_h": 19.8,
+      "inflow_kl": 759.0,
+      "apparent_loss_kl": 55.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "sample",
+      "is_intraday": false
+    },
+    {
+      "ts": "2025-12-01T00:00:00Z",
+      "metered_consumption_kl": 706.0,
+      "night_flow_kl_h": 21.5,
+      "inflow_kl": 778.0,
+      "apparent_loss_kl": 72.0,
+      "data_quality_flags": [
+        "ok"
+      ],
+      "source": "sample",
+      "is_intraday": false
+    }
+  ],
+  "baseline": {
+    "window_days": 28,
+    "night_flow_median": 18.2,
+    "apparent_loss_median": 35.7,
+    "generated_share": 0.89,
+    "frozen_since": null
+  },
+  "reports": [
+    {
+      "report_id": "RPT-1001",
+      "ts": "2025-12-01T16:05:00Z",
+      "channel": "social",
+      "text": "মোহাম্মদপুর বেড়িবাধে পানির চাপ খুব কম",
+      "language": "bn",
+      "language_detected": "bn",
+      "language_mismatch": false,
+      "dma_id": "DMA-GUL-014",
+      "mapping_method": "hint",
+      "needs_review": false,
+      "mapping_note": null,
+      "intent": "low_pressure",
+      "intent_ambiguous": false,
+      "duplicate_of": null,
+      "cluster_id": "RPT-1001",
+      "is_duplicate": false,
+      "incident_id": "RPT-1001"
+    },
+    {
+      "report_id": "RPT-1002",
+      "ts": "2025-12-01T16:12:00Z",
+      "channel": "app",
+      "text": "Low pressure near Beribadh WASA line",
+      "language": "en",
+      "language_detected": "en",
+      "language_mismatch": false,
+      "dma_id": "DMA-GUL-014",
+      "mapping_method": "hint",
+      "needs_review": false,
+      "mapping_note": null,
+      "intent": "low_pressure",
+      "intent_ambiguous": false,
+      "duplicate_of": null,
+      "cluster_id": "RPT-1002",
+      "is_duplicate": false,
+      "incident_id": "RPT-1001"
+    },
+    {
+      "report_id": "RPT-1003",
+      "ts": "2025-12-01T16:14:00Z",
+      "channel": "social",
+      "text": "বেড়িবাধে পানি আসে না পুরো রাত",
+      "language": "mixed",
+      "language_detected": "bn",
+      "language_mismatch": true,
+      "dma_id": "DMA-GUL-014",
+      "mapping_method": "hint",
+      "needs_review": false,
+      "mapping_note": null,
+      "intent": "no_water",
+      "intent_ambiguous": false,
+      "duplicate_of": "RPT-1001",
+      "cluster_id": "RPT-1001",
+      "is_duplicate": true,
+      "incident_id": "RPT-1001"
+    }
+  ],
+  "work_orders": [
+    {
+      "wo_id": "WO-8831",
+      "opened_at": "2025-11-18T08:00:00Z",
+      "type": "suspected_leak",
+      "status": "open",
+      "priority_hint": "high",
+      "sla_hours_remaining": 36.0,
+      "assignee_role": "crew_lead_night",
+      "closed_at": null,
+      "resolution_code": null,
+      "notes": null
+    }
+  ],
+  "pressure_events": [
+    {
+      "event_id": "PE-4401",
+      "ts_start": "2025-12-01T14:00:00Z",
+      "ts_end": null,
+      "severity": "medium",
+      "pressure_kpa": 142.0,
+      "sensor_id": "SNS-GUL-14A",
+      "feed_status": "live"
+    }
+  ],
+  "critical_sites": [
+    {
+      "site_id": "SITE-001",
+      "name": "Mohammadpur Community Clinic",
+      "site_type": "clinic",
+      "lat": 23.7551,
+      "lon": 90.3695,
+      "distance_m": 147
+    },
+    {
+      "site_id": "SITE-002",
+      "name": "Beribadh Govt Primary School",
+      "site_type": "school",
+      "lat": 23.7578,
+      "lon": 90.3672,
+      "distance_m": 240
+    }
+  ],
+  "feed_status": {
+    "status": "live",
+    "last_live": null,
+    "delay_min": null,
+    "sensor_id": "SNS-GUL-14A"
+  },
+  "boundary": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          90.366,
+          23.754
+        ],
+        [
+          90.371,
+          23.754
+        ],
+        [
+          90.371,
+          23.759
+        ],
+        [
+          90.366,
+          23.759
+        ],
+        [
+          90.366,
+          23.754
+        ]
+      ]
+    ]
+  },
+  "queue_item": {
+    "rank": 1,
+    "dma_id": "DMA-GUL-014",
+    "dma_name": "Mohammadpur Beribadh",
+    "zone_code": "GUL",
+    "lat": 23.7563,
+    "lon": 90.3689,
+    "priority_score": 0.63,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "night_flow_uplift",
+      "apparent_loss_widening",
+      "report_cluster",
+      "pressure_event",
+      "aging_work_order"
+    ],
+    "headline": "Suspected physical loss: night-flow uplift + report cluster + pressure event",
+    "factors": {
+      "temporal": 0.78,
+      "hydraulic": 0.781,
+      "reports": 0.375,
+      "impact": 0.728
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "ok",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 21.5,
+      "night_flow_baseline_kl_h": 18.2,
+      "night_flow_uplift_pct": 18.1,
+      "apparent_loss_kl": 72.0,
+      "apparent_loss_baseline_kl": 35.7,
+      "est_loss_band_kl_day": [
+        36,
+        79
+      ],
+      "reports_raw_24h": 3,
+      "reports_distinct_24h": 2,
+      "reports_incidents_24h": 1,
+      "reports_raw_6h": 3,
+      "social_share": 0.67,
+      "oldest_open_wo_days": 13.4,
+      "min_sla_hours_remaining": 36.0,
+      "critical_sites_within_400m": 2,
+      "pressure_event_active": true,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 21.5 kL/h vs 28d baseline 18.2 (+18%)",
+      "Apparent loss 72 kL/day vs baseline 36 kL/day",
+      "CUSUM night-flow drift alarm (S=9 > 5); elevated since 2025-11-30",
+      "3 reports in 24 h (3 in last 6 h) -> 2 distinct after copy dedup -> 1 incident(s) by (DMA, intent, 2 h), spread over 9 min",
+      "Channels: social 2, app 1",
+      "Intent: low_pressure 2, no_water 1",
+      "1 language label(s) corrected by detector (e.g. RPT-1003: 'mixed' -> 'bn')",
+      "Pressure event PE-4401 medium 142 kPa, ongoing since 14:00Z 2025-12-01",
+      "WO-8831 suspected_leak open for 13.4 d",
+      "Suspected loss band 36-79 kL/day (excess apparent loss vs night-flow x 24)",
+      "Clinic SITE-001 (Mohammadpur Community Clinic) 147 m from DMA centroid",
+      "School SITE-002 (Beribadh Govt Primary School) 240 m from DMA centroid",
+      "Tightest open work-order SLA: 36 h remaining",
+      "Independent roles agree: meter signal corroborated by pressure/work-order stress and citizen reports"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 89% generated history (see data note)",
+      "67% of reports are social media posts: unverified, viral copies discounted",
+      "Confidence capped at medium: 89% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "supported",
+        "reason": "night flow +18% and apparent loss 72 vs 36 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      },
+      {
+        "hypothesis": "report_noise",
+        "verdict": "rejected",
+        "reason": "reports co-occur with a meter signal"
+      }
+    ],
+    "human_decisions": [
+      "Confirm crew dispatch (system never auto-dispatches)",
+      "Decide on excavation only after the acoustic survey result"
+    ],
+    "next_step": "acoustic_verify",
+    "next_step_label": "Acoustic crew: verify suspected leak before any excavation",
+    "alert_bn": {
+      "text": "Mohammadpur Beribadh (DMA-GUL-014): অস্বাভাবিক ধরন: রাতের প্রবাহ বৃদ্ধি (সম্ভাব্য অপচয়), হিসাব-বহির্ভূত পানি বৃদ্ধি, অভিযোগের গুচ্ছ, চাপ কমে যাওয়ার ঘটনা, দীর্ঘদিন খোলা কাজের আদেশ। গত ২৪ ঘণ্টায় ৩টি অভিযোগ এসেছে (গত ৬ ঘণ্টায় ৩টি); একই লেখার কপি ও একই ঘটনা মিলিয়ে ১টি আলাদা ঘটনা। রাতের প্রবাহ ২৮ দিনের স্বাভাবিকের চেয়ে ১৮% বেশি। আনুমানিক সম্ভাব্য অপচয় দিনে ৩৬–৭৯ কিলোলিটার। ৪০০ মিটারের মধ্যে ২টি গুরুত্বপূর্ণ স্থাপনা আছে (যেমন Mohammadpur Community Clinic)। একটি কাজের আদেশ ১৩ দিন ধরে খোলা। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: খননের আগে শব্দ শনাক্তকারী যন্ত্র নিয়ে মাঠে দল পাঠিয়ে পাইপে লিক আছে কি না যাচাই করা।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "pattern",
+        "signals.reports_raw_24h",
+        "signals.reports_raw_6h",
+        "signals.reports_incidents_24h",
+        "signals.night_flow_uplift_pct",
+        "signals.est_loss_band_kl_day",
+        "signals.critical_sites_within_400m",
+        "critical_sites",
+        "signals.oldest_open_wo_days",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.39,
+      "hydraulic": 0.195,
+      "reports": 0.094,
+      "corroboration": 0.05,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.729,
+      "impact_multiplier": 0.864,
+      "priority_score": 0.63
+    },
+    "dispatchable_crew": "CREW-N1",
+    "crew_note": "Night Acoustic Crew 1 (CREW-N1) can take this: job 1/2 this shift, on coordinator confirmation; never auto-dispatched",
+    "work_orders": [
+      {
+        "wo_id": "WO-8831",
+        "type": "suspected_leak",
+        "status": "open",
+        "age_days": 13.4,
+        "sla_hours_remaining": 36.0,
+        "assignee_role": "crew_lead_night"
+      }
+    ],
+    "critical_sites": [
+      {
+        "site_id": "SITE-001",
+        "name": "Mohammadpur Community Clinic",
+        "site_type": "clinic",
+        "distance_m": 147
+      },
+      {
+        "site_id": "SITE-002",
+        "name": "Beribadh Govt Primary School",
+        "site_type": "school",
+        "distance_m": 240
+      }
+    ],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "live",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": "2025-12-01T16:14:00Z",
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  }
+}

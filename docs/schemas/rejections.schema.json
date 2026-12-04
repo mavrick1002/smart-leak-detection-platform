@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /api/ingest/rejections",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "source_file", "row_number", "reasons", "raw", "rejected_at"],
+    "properties": {
+      "id": { "type": "integer" },
+      "source_file": { "type": "string" },
+      "row_number": { "type": "integer", "description": "1-based data row number (header excluded)" },
+      "reasons": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+      "raw": { "type": "object", "description": "Original row, PII-redacted" },
+      "rejected_at": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Operator UI (Streamlit)
+pandas==2.2.3
+requests==2.32.3
+streamlit==1.41.1
+folium==0.19.4
+streamlit-folium==0.24.0

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "A",
+    "name": "Billing-cycle consumption spike",
+    "files": [
+      "scenarios/scenario_a_billing_spike/dma_metrics_overlay.csv"
+    ],
+    "expected": "DMA-JTR-002 classified as billing artifact (not leak); confidence capped; desk review",
+    "applied": false
+  },
+  {
+    "id": "B",
+    "name": "Report flood, stable DMA metrics",
+    "files": [
+      "scenarios/scenario_b_report_flood/citizen_reports_burst.csv",
+      "scenarios/scenario_b_report_flood/dma_metrics_overlay.csv"
+    ],
+    "expected": "DMA-DHN-003 report-driven suspicion, dedup 10->6, verification-first, review_required",
+    "applied": false
+  },
+  {
+    "id": "C",
+    "name": "Stale / delayed pressure ingest",
+    "files": [
+      "scenarios/scenario_c_stale_pressure/pressure_feed_status.json"
+    ],
+    "expected": "GUL-014 stale and MDP-007 offline: degraded mode, timestamps kept, confidence lowered",
+    "applied": false
+  },
+  {
+    "id": "D",
+    "name": "Heat demand + real leak",
+    "files": [
+      "scenarios/scenario_d_combined_stress/dma_metrics_overlay.csv"
+    ],
+    "expected": "DMA-MDP-007 multi-cause narrative: leak + demand surge",
+    "applied": false
+  },
+  {
+    "id": "E",
+    "name": "Work order closed, metrics normalise",
+    "files": [
+      "scenarios/scenario_e_case_closure/work_order_update.json",
+      "scenarios/scenario_e_case_closure/dma_metrics_normalize.csv"
+    ],
+    "expected": "WO-8831 closed in audit (owner kept); GUL-014 drops in rank",
+    "applied": false
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "scenario": "C",
+  "applied_at": "2026-12-04T07:04:07Z",
+  "ingested": {
+    "feed_status": 3,
+    "flag_overlays": 2
+  },
+  "rejected": 0,
+  "notes": [
+    "DMA-GUL-014: pressure feed stale (last live 2025-12-01T14:32:00Z)",
+    "DMA-MDP-007: pressure feed offline (last live 2025-12-01T10:05:00Z)",
+    "DMA-DHN-003: pressure feed live (last live 2025-12-01T18:00:00Z)",
+    "DMA-GUL-014: flags ['stale', 'estimated'] applied from 2025-12-01T18:00:00Z; last known readings and their observation timestamps retained",
+    "DMA-MDP-007: flags ['stale'] applied from 2025-12-01T18:00:00Z; last known readings and their observation timestamps retained"
+  ],
+  "queue_top": [
+    {
+      "rank": 1,
+      "dma_id": "DMA-GUL-014",
+      "priority_score": 0.63,
+      "confidence": 0.349,
+      "review_required": true,
+      "next_step": "acoustic_verify",
+      "headline": "Suspected physical loss: night-flow uplift + report cluster + pressure event [degraded data]"
+    },
+    {
+      "rank": 2,
+      "dma_id": "DMA-MDP-007",
+      "priority_score": 0.582,
+      "confidence": 0.3,
+      "review_required": true,
+      "next_step": "acoustic_verify",
+      "headline": "Suspected physical loss: night-flow uplift + pressure event [degraded data]"
+    },
+    {
+      "rank": 3,
+      "dma_id": "DMA-DHN-003",
+      "priority_score": 0.01,
+      "confidence": 0.69,
+      "review_required": false,
+      "next_step": "meter_audit_review",
+      "headline": "Recent billing artifact; metrics otherwise normal"
+    },
+    {
+      "rank": 4,
+      "dma_id": "DMA-JTR-002",
+      "priority_score": 0.007,
+      "confidence": 0.69,
+      "review_required": true,
+      "next_step": "dma_review",
+      "headline": "Open suspected-leak work order without supporting meter signal"
+    },
+    {
+      "rank": 5,
+      "dma_id": "DMA-BRD-005",
+      "priority_score": 0.002,
+      "confidence": 0.69,
+      "review_required": false,
+      "next_step": "monitor",
+      "headline": "No unusual pattern"
+    }
+  ]
+}

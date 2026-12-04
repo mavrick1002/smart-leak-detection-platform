@@ -1,0 +1,11 @@
+$ docker compose --profile monitoring ps
+NAME                        IMAGE                     COMMAND                  SERVICE      CREATED         STATUS                   PORTS
+wlp-platform-api-1          wlp-platform-api          "uvicorn app.main:ap…"   api          3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+wlp-platform-grafana-1      grafana/grafana:11.3.1    "/run.sh"                grafana      3 minutes ago   Up 3 minutes             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+wlp-platform-prometheus-1   prom/prometheus:v2.55.1   "/bin/prometheus --c…"   prometheus   3 minutes ago   Up 3 minutes             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+wlp-platform-ui-1           wlp-platform-ui           "streamlit run ui/ap…"   ui           3 minutes ago   Up 3 minutes             0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+
+$ curl http://localhost:8000/ready
+{"status":"ready","dmas":8,"metric_rows":241}
+$ curl http://localhost:8000/version
+{"api":"1.0.0","policy_version":"fusion-v1.1","model_version":"temporal-rules-v1+tree-v1"}

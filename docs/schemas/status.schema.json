@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /api/status - global banner info for the UI",
+  "type": "object",
+  "required": ["as_of", "policy_version", "model_version", "global_ingest_status", "fallback_active",
+               "roles", "faults", "active_scenarios", "counts", "banners", "last_refresh"],
+  "properties": {
+    "as_of": { "type": "string" },
+    "policy_version": { "type": "string" },
+    "model_version": { "type": "string" },
+    "global_ingest_status": { "enum": ["ok", "degraded", "down"] },
+    "fallback_active": { "type": "boolean" },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "temporal": { "enum": ["ok", "degraded", "down"] },
+        "hydraulic": { "enum": ["ok", "degraded", "down"] },
+        "reports": { "enum": ["ok", "degraded", "down"] },
+        "impact": { "enum": ["ok", "degraded", "down"] }
+      }
+    },
+    "faults": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "active_scenarios": { "type": "array", "items": { "enum": ["A", "B", "C", "D", "E"] } },
+    "counts": {
+      "type": "object",
+      "required": ["dmas", "queue_items", "review_required", "rejected_rows", "metric_rows", "generated_rows", "reports"],
+      "additionalProperties": { "type": "integer" }
+    },
+    "banners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "text"],
+        "properties": {
+          "level": { "enum": ["info", "warning", "error"] },
+          "text": { "type": "string" },
+          "dma_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "last_refresh": { "type": "string" }
+  }
+}

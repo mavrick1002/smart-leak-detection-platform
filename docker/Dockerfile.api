@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY app ./app
+COPY Data_Pack ./Data_Pack
+COPY data/generated ./data/generated
+ENV PYTHONUNBUFFERED=1 \
+    DATABASE_URL=sqlite:////data/nrw.db
+# Train the temporal decision tree with the same scikit-learn version that will load it.
+RUN python -m app.cli train
+EXPOSE 8000
+# One worker: fault toggles and the queue cache live in process memory (SQLite).
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

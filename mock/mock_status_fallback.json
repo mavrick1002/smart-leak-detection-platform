@@ -1,0 +1,44 @@
+{
+  "as_of": "2025-12-01T18:00:00Z",
+  "policy_version": "fusion-v1.1",
+  "model_version": "temporal-rules-v1+tree-v1",
+  "global_ingest_status": "ok",
+  "fallback_active": true,
+  "roles": {
+    "temporal": "ok",
+    "hydraulic": "ok",
+    "reports": "ok",
+    "impact": "ok"
+  },
+  "faults": {
+    "temporal": false,
+    "hydraulic": false,
+    "reports": false,
+    "impact": false,
+    "fusion": true,
+    "db": false
+  },
+  "active_scenarios": [],
+  "counts": {
+    "dmas": 8,
+    "queue_items": 8,
+    "review_required": 8,
+    "rejected_rows": 0,
+    "metric_rows": 241,
+    "generated_rows": 224,
+    "reports": 5
+  },
+  "banners": [
+    {
+      "level": "error",
+      "dma_id": null,
+      "text": "FALLBACK RANKER ACTIVE: fusion/model unavailable; every item needs manual review"
+    },
+    {
+      "level": "info",
+      "dma_id": null,
+      "text": "8 queue item(s) need human review; nothing is auto-dispatched"
+    }
+  ],
+  "last_refresh": "2026-12-04T07:04:09Z"
+}

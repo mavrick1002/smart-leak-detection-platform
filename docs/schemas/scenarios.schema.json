@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /api/scenarios and POST /api/scenarios/{id}/replay",
+  "$defs": {
+    "ScenarioInfo": {
+      "type": "object",
+      "required": ["id", "name", "files", "expected", "applied"],
+      "properties": {
+        "id": { "enum": ["A", "B", "C", "D", "E"] },
+        "name": { "type": "string" },
+        "files": { "type": "array", "items": { "type": "string" } },
+        "expected": { "type": "string" },
+        "applied": { "type": "boolean" }
+      }
+    },
+    "ReplayResult": {
+      "type": "object",
+      "required": ["scenario", "applied_at", "ingested", "rejected", "notes", "queue_top"],
+      "properties": {
+        "scenario": { "enum": ["A", "B", "C", "D", "E"] },
+        "applied_at": { "type": "string" },
+        "ingested": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "rejected": { "type": "integer" },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "queue_top": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rank", "dma_id", "priority_score", "confidence", "review_required", "next_step"]
+          }
+        }
+      }
+    }
+  }
+}

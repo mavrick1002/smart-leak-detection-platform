@@ -1,0 +1,56 @@
+{
+  "as_of": "2025-12-01T18:00:00Z",
+  "policy_version": "fusion-v1.1",
+  "model_version": "temporal-rules-v1+tree-v1",
+  "global_ingest_status": "degraded",
+  "fallback_active": false,
+  "roles": {
+    "temporal": "degraded",
+    "hydraulic": "degraded",
+    "reports": "ok",
+    "impact": "ok"
+  },
+  "faults": {
+    "temporal": false,
+    "hydraulic": false,
+    "reports": false,
+    "impact": false,
+    "fusion": false,
+    "db": false
+  },
+  "active_scenarios": [
+    "C"
+  ],
+  "counts": {
+    "dmas": 8,
+    "queue_items": 8,
+    "review_required": 3,
+    "rejected_rows": 0,
+    "metric_rows": 241,
+    "generated_rows": 224,
+    "reports": 5
+  },
+  "banners": [
+    {
+      "level": "warning",
+      "text": "Pressure ingest DEGRADED: some DMAs run in degraded mode",
+      "dma_id": null
+    },
+    {
+      "level": "warning",
+      "dma_id": "DMA-GUL-014",
+      "text": "DMA-GUL-014: pressure feed stale since 2025-12-01T14:32:00Z (208 min); confidence lowered, rank uses last known data"
+    },
+    {
+      "level": "warning",
+      "dma_id": "DMA-MDP-007",
+      "text": "DMA-MDP-007: pressure feed offline since 2025-12-01T10:05:00Z (475 min); confidence lowered, rank uses last known data"
+    },
+    {
+      "level": "info",
+      "dma_id": null,
+      "text": "3 queue item(s) need human review; nothing is auto-dispatched"
+    }
+  ],
+  "last_refresh": "2026-12-04T07:04:07Z"
+}

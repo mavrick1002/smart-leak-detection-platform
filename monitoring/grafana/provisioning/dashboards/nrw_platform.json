@@ -1,0 +1,80 @@
+{
+  "uid": "nrw-platform",
+  "title": "NRW Command Platform",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "API requests per second (by endpoint)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum by (handler) (rate(http_requests_total[1m]))", "legendFormat": "{{handler}}" } ]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "API latency p95 (seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, handler) (rate(http_request_duration_seconds_bucket[1m])))", "legendFormat": "{{handler}}" } ]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "API errors per second (5xx)",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum(rate(http_requests_total{status=\"5xx\"}[1m])) or vector(0)", "legendFormat": "5xx" } ]
+    },
+    {
+      "id": 4, "type": "stat", "title": "Queue items needing human review",
+      "gridPos": { "h": 8, "w": 4, "x": 8, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "nrw_queue_review_required" } ]
+    },
+    {
+      "id": 5, "type": "stat", "title": "Fallback ranker active (1 = yes)",
+      "gridPos": { "h": 8, "w": 4, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "nrw_fallback_active" } ]
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "Pressure feed delay per DMA (minutes)",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "nrw_pressure_feed_delay_minutes", "legendFormat": "{{dma_id}}" } ]
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "Intelligence role runs (by role and status)",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum by (role, status) (increase(nrw_role_runs_total[5m]))", "legendFormat": "{{role}} {{status}}" } ]
+    },
+    {
+      "id": 8, "type": "timeseries", "title": "Queue cache (hit / miss / snapshot)",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum by (result) (rate(nrw_queue_cache_total[1m]))", "legendFormat": "{{result}}" } ]
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "Case and audit events (total since API start)",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 16 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (action) (nrw_case_events_total)", "legendFormat": "case {{action}}" },
+        { "refId": "B", "expr": "sum by (entity_type) (nrw_audit_events_total)", "legendFormat": "audit {{entity_type}}" }
+      ]
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "Ingest rows since API start (accepted / rejected)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "sum by (result) (nrw_ingest_rows_total)", "legendFormat": "{{result}}" } ]
+    },
+    {
+      "id": 11, "type": "timeseries", "title": "Full queue rebuild time p95 (seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "refId": "A", "expr": "histogram_quantile(0.95, sum by (le) (rate(nrw_queue_build_seconds_bucket[5m])))", "legendFormat": "p95" } ]
+    }
+  ]
+}

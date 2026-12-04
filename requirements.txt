@@ -1,0 +1,3 @@
+# Everything needed to run API + UI locally. Docker images use the split files.
+-r requirements-api.txt
+-r requirements-ui.txt

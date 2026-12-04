@@ -1,0 +1,1135 @@
+[
+  {
+    "rank": 1,
+    "dma_id": "DMA-GUL-014",
+    "dma_name": "Mohammadpur Beribadh",
+    "zone_code": "GUL",
+    "lat": 23.7563,
+    "lon": 90.3689,
+    "priority_score": 0.63,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "night_flow_uplift",
+      "apparent_loss_widening",
+      "report_cluster",
+      "pressure_event",
+      "aging_work_order"
+    ],
+    "headline": "Suspected physical loss: night-flow uplift + report cluster + pressure event",
+    "factors": {
+      "temporal": 0.78,
+      "hydraulic": 0.781,
+      "reports": 0.375,
+      "impact": 0.728
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "ok",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 21.5,
+      "night_flow_baseline_kl_h": 18.2,
+      "night_flow_uplift_pct": 18.1,
+      "apparent_loss_kl": 72.0,
+      "apparent_loss_baseline_kl": 35.7,
+      "est_loss_band_kl_day": [
+        36,
+        79
+      ],
+      "reports_raw_24h": 3,
+      "reports_distinct_24h": 2,
+      "reports_incidents_24h": 1,
+      "reports_raw_6h": 3,
+      "social_share": 0.67,
+      "oldest_open_wo_days": 13.4,
+      "min_sla_hours_remaining": 36.0,
+      "critical_sites_within_400m": 2,
+      "pressure_event_active": true,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 21.5 kL/h vs 28d baseline 18.2 (+18%)",
+      "Apparent loss 72 kL/day vs baseline 36 kL/day",
+      "CUSUM night-flow drift alarm (S=9 > 5); elevated since 2025-11-30",
+      "3 reports in 24 h (3 in last 6 h) -> 2 distinct after copy dedup -> 1 incident(s) by (DMA, intent, 2 h), spread over 9 min",
+      "Channels: social 2, app 1",
+      "Intent: low_pressure 2, no_water 1",
+      "1 language label(s) corrected by detector (e.g. RPT-1003: 'mixed' -> 'bn')",
+      "Pressure event PE-4401 medium 142 kPa, ongoing since 14:00Z 2025-12-01",
+      "WO-8831 suspected_leak open for 13.4 d",
+      "Suspected loss band 36-79 kL/day (excess apparent loss vs night-flow x 24)",
+      "Clinic SITE-001 (Mohammadpur Community Clinic) 147 m from DMA centroid",
+      "School SITE-002 (Beribadh Govt Primary School) 240 m from DMA centroid",
+      "Tightest open work-order SLA: 36 h remaining",
+      "Independent roles agree: meter signal corroborated by pressure/work-order stress and citizen reports"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 89% generated history (see data note)",
+      "67% of reports are social media posts: unverified, viral copies discounted",
+      "Confidence capped at medium: 89% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "supported",
+        "reason": "night flow +18% and apparent loss 72 vs 36 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      },
+      {
+        "hypothesis": "report_noise",
+        "verdict": "rejected",
+        "reason": "reports co-occur with a meter signal"
+      }
+    ],
+    "human_decisions": [
+      "Confirm crew dispatch (system never auto-dispatches)",
+      "Decide on excavation only after the acoustic survey result"
+    ],
+    "next_step": "acoustic_verify",
+    "next_step_label": "Acoustic crew: verify suspected leak before any excavation",
+    "alert_bn": {
+      "text": "Mohammadpur Beribadh (DMA-GUL-014): অস্বাভাবিক ধরন: রাতের প্রবাহ বৃদ্ধি (সম্ভাব্য অপচয়), হিসাব-বহির্ভূত পানি বৃদ্ধি, অভিযোগের গুচ্ছ, চাপ কমে যাওয়ার ঘটনা, দীর্ঘদিন খোলা কাজের আদেশ। গত ২৪ ঘণ্টায় ৩টি অভিযোগ এসেছে (গত ৬ ঘণ্টায় ৩টি); একই লেখার কপি ও একই ঘটনা মিলিয়ে ১টি আলাদা ঘটনা। রাতের প্রবাহ ২৮ দিনের স্বাভাবিকের চেয়ে ১৮% বেশি। আনুমানিক সম্ভাব্য অপচয় দিনে ৩৬–৭৯ কিলোলিটার। ৪০০ মিটারের মধ্যে ২টি গুরুত্বপূর্ণ স্থাপনা আছে (যেমন Mohammadpur Community Clinic)। একটি কাজের আদেশ ১৩ দিন ধরে খোলা। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: খননের আগে শব্দ শনাক্তকারী যন্ত্র নিয়ে মাঠে দল পাঠিয়ে পাইপে লিক আছে কি না যাচাই করা।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "pattern",
+        "signals.reports_raw_24h",
+        "signals.reports_raw_6h",
+        "signals.reports_incidents_24h",
+        "signals.night_flow_uplift_pct",
+        "signals.est_loss_band_kl_day",
+        "signals.critical_sites_within_400m",
+        "critical_sites",
+        "signals.oldest_open_wo_days",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.39,
+      "hydraulic": 0.195,
+      "reports": 0.094,
+      "corroboration": 0.05,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.729,
+      "impact_multiplier": 0.864,
+      "priority_score": 0.63
+    },
+    "dispatchable_crew": "CREW-N1",
+    "crew_note": "Night Acoustic Crew 1 (CREW-N1) can take this: job 1/2 this shift, on coordinator confirmation; never auto-dispatched",
+    "work_orders": [
+      {
+        "wo_id": "WO-8831",
+        "type": "suspected_leak",
+        "status": "open",
+        "age_days": 13.4,
+        "sla_hours_remaining": 36.0,
+        "assignee_role": "crew_lead_night"
+      }
+    ],
+    "critical_sites": [
+      {
+        "site_id": "SITE-001",
+        "name": "Mohammadpur Community Clinic",
+        "site_type": "clinic",
+        "distance_m": 147
+      },
+      {
+        "site_id": "SITE-002",
+        "name": "Beribadh Govt Primary School",
+        "site_type": "school",
+        "distance_m": 240
+      }
+    ],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "live",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": "2025-12-01T16:14:00Z",
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 2,
+    "dma_id": "DMA-MDP-007",
+    "dma_name": "Mirpur-10 Block A",
+    "zone_code": "MDP",
+    "lat": 23.8066,
+    "lon": 90.3683,
+    "priority_score": 0.582,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "night_flow_uplift",
+      "apparent_loss_widening",
+      "pressure_event"
+    ],
+    "headline": "Suspected physical loss: night-flow uplift + pressure event",
+    "factors": {
+      "temporal": 1.0,
+      "hydraulic": 0.468,
+      "reports": 0.0,
+      "impact": 0.745
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "ok",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 23.4,
+      "night_flow_baseline_kl_h": 15.03,
+      "night_flow_uplift_pct": 55.7,
+      "apparent_loss_kl": 160.0,
+      "apparent_loss_baseline_kl": 10.2,
+      "est_loss_band_kl_day": [
+        150,
+        201
+      ],
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 6.3,
+      "min_sla_hours_remaining": 72.0,
+      "critical_sites_within_400m": 1,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 23.4 kL/h vs 28d baseline 15.0 (+56%)",
+      "Apparent loss 160 kL/day vs baseline 10 kL/day",
+      "CUSUM night-flow drift alarm (S=15 > 5); elevated since 2025-11-30",
+      "Baseline frozen at drift onset 2025-11-30: the ongoing uplift is not absorbed into 'normal'",
+      "Demand surge on 2025-11-29 (consumption +7.5%, night flow flat) preceded current readings",
+      "No citizen reports in the last 24 h",
+      "Pressure event PE-4402 high 128 kPa, 2025-11-30 18:00-22:00Z (ended 20 h ago)",
+      "WO-9012 pressure_survey assigned for 6.3 d",
+      "Suspected loss band 150-201 kL/day (excess apparent loss vs night-flow x 24)",
+      "School SITE-004 (Mirpur-10 High School) 129 m from DMA centroid",
+      "Tightest open work-order SLA: 72 h remaining",
+      "Independent roles agree: meter signal corroborated by pressure/work-order stress"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 93% generated history (see data note)",
+      "Confidence capped at medium: 93% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "supported",
+        "reason": "night flow +56% and apparent loss 160 vs 10 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "Confirm crew dispatch (system never auto-dispatches)",
+      "Decide on excavation only after the acoustic survey result"
+    ],
+    "next_step": "acoustic_verify",
+    "next_step_label": "Acoustic crew: verify suspected leak before any excavation",
+    "alert_bn": {
+      "text": "Mirpur-10 Block A (DMA-MDP-007): অস্বাভাবিক ধরন: রাতের প্রবাহ বৃদ্ধি (সম্ভাব্য অপচয়), হিসাব-বহির্ভূত পানি বৃদ্ধি, চাপ কমে যাওয়ার ঘটনা। রাতের প্রবাহ ২৮ দিনের স্বাভাবিকের চেয়ে ৫৬% বেশি। আনুমানিক সম্ভাব্য অপচয় দিনে ১৫০–২০১ কিলোলিটার। ৪০০ মিটারের মধ্যে ১টি গুরুত্বপূর্ণ স্থাপনা আছে (Mirpur-10 High School)। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: খননের আগে শব্দ শনাক্তকারী যন্ত্র নিয়ে মাঠে দল পাঠিয়ে পাইপে লিক আছে কি না যাচাই করা।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "pattern",
+        "signals.night_flow_uplift_pct",
+        "signals.est_loss_band_kl_day",
+        "signals.critical_sites_within_400m",
+        "critical_sites",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.5,
+      "hydraulic": 0.117,
+      "reports": 0.0,
+      "corroboration": 0.05,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.667,
+      "impact_multiplier": 0.873,
+      "priority_score": 0.582
+    },
+    "dispatchable_crew": "CREW-N1",
+    "crew_note": "Night Acoustic Crew 1 (CREW-N1) can take this: job 2/2 this shift, on coordinator confirmation; never auto-dispatched",
+    "work_orders": [
+      {
+        "wo_id": "WO-9012",
+        "type": "pressure_survey",
+        "status": "assigned",
+        "age_days": 6.3,
+        "sla_hours_remaining": 72.0,
+        "assignee_role": "zone_engineer_mirpur"
+      }
+    ],
+    "critical_sites": [
+      {
+        "site_id": "SITE-004",
+        "name": "Mirpur-10 High School",
+        "site_type": "school",
+        "distance_m": 129
+      }
+    ],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "live",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": "2025-11-30T09:00:00Z",
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 3,
+    "dma_id": "DMA-DHN-003",
+    "dma_name": "Dhanmondi Rd 27 West",
+    "zone_code": "DHN",
+    "lat": 23.7461,
+    "lon": 90.3824,
+    "priority_score": 0.195,
+    "confidence": 0.4,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "billing_artifact",
+      "report_cluster_unconfirmed"
+    ],
+    "headline": "Unusual report cluster while SCADA is flat: needs verification",
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.061,
+      "reports": 0.593,
+      "impact": 0.316
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "ok",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 12.4,
+      "night_flow_baseline_kl_h": 12.43,
+      "night_flow_uplift_pct": -0.3,
+      "apparent_loss_kl": 9.5,
+      "apparent_loss_baseline_kl": 10.0,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 10,
+      "reports_distinct_24h": 6,
+      "reports_incidents_24h": 3,
+      "reports_raw_6h": 10,
+      "social_share": 0.8,
+      "oldest_open_wo_days": 2.2,
+      "min_sla_hours_remaining": 120.0,
+      "critical_sites_within_400m": 1,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 12.4 kL/h vs baseline 12.4 (-0%); apparent loss 10 vs 10 kL/day: within normal range",
+      "Billing batch on 2025-11-30 (apparent loss -129 kL) recognised as artifact and excluded from baseline",
+      "10 reports in 24 h (10 in last 6 h) -> 6 distinct after copy dedup -> 3 incident(s) by (DMA, intent, 2 h), spread over 18 min",
+      "Channels: social 8, app 1, call_center 1",
+      "Largest cluster: 5 near-identical posts (root RPT-B-0001) counted once",
+      "Intent: no_water 7, low_pressure 2, vague 1",
+      "3 report(s) had no dma_id_hint; mapped via landmark",
+      "Pressure event PE-4403 low 155 kPa, 2025-11-30 08:00-10:00Z (ended 32 h ago)",
+      "Clinic SITE-003 (Dhanmondi Diagnostic Center) 188 m from DMA centroid",
+      "Tightest open work-order SLA: 120 h remaining"
+    ],
+    "conflicts": [
+      "Citizen reports high (10 raw / 6 distinct) but SCADA is flat: night flow -0% vs baseline, apparent loss 10 vs 10 kL/day, no live pressure event"
+    ],
+    "caveats": [
+      "Baseline is 92% generated history (see data note)",
+      "80% of reports are social media posts: unverified, viral copies discounted",
+      "Ambiguous intent (waterlogging vs supply) in RPT-B-0006",
+      "Confidence capped at medium: 92% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "partial",
+        "reason": "night flow -0% and apparent loss 10 vs 10 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "partial",
+        "reason": "artifact seen on an earlier day, excluded from baseline"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      },
+      {
+        "hypothesis": "report_noise",
+        "verdict": "partial",
+        "reason": "80% social, SCADA flat: could be a local/building issue or rumour"
+      }
+    ],
+    "human_decisions": [
+      "Decide whether the reports reflect a real supply problem (call-back / ward check)",
+      "Decide if a crew is needed after verification"
+    ],
+    "next_step": "field_verify",
+    "next_step_label": "Verification first: call back reporters / ward check before committing a crew",
+    "alert_bn": {
+      "text": "Dhanmondi Rd 27 West (DMA-DHN-003): অস্বাভাবিক ধরন: বিলিং ব্যাচের কারণে হিসাবের অস্বাভাবিকতা (পাইপে ক্ষতির চিহ্ন নয়), অভিযোগের গুচ্ছ, কিন্তু মিটারে সমর্থন নেই (যাচাই প্রয়োজন)। গত ২৪ ঘণ্টায় ১০টি অভিযোগ এসেছে (গত ৬ ঘণ্টায় ১০টি); একই লেখার কপি ও একই ঘটনা মিলিয়ে ৩টি আলাদা ঘটনা। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। ৪০০ মিটারের মধ্যে ১টি গুরুত্বপূর্ণ স্থাপনা আছে (Dhanmondi Diagnostic Center)। এই মূল্যায়নের ওপর আস্থা কম (০.৪)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে অভিযোগকারীদের ফোন করে বা ওয়ার্ডে খোঁজ নিয়ে অভিযোগগুলো যাচাই করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "pattern",
+        "signals.reports_raw_24h",
+        "signals.reports_raw_6h",
+        "signals.reports_incidents_24h",
+        "signals.night_flow_uplift_pct",
+        "signals.critical_sites_within_400m",
+        "critical_sites",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "F1",
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.0,
+      "hydraulic": 0.015,
+      "reports": 0.148,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.133,
+      "suspicion": 0.296,
+      "impact_multiplier": 0.658,
+      "priority_score": 0.195
+    },
+    "dispatchable_crew": null,
+    "crew_note": "No suitable crew free: CREW-D1 off_shift, CREW-D2 off_shift, CREW-N1 at capacity (2/2). Verification can start by phone call-back.",
+    "work_orders": [
+      {
+        "wo_id": "WO-9100",
+        "type": "meter_audit",
+        "status": "open",
+        "age_days": 2.2,
+        "sla_hours_remaining": 120.0,
+        "assignee_role": null
+      }
+    ],
+    "critical_sites": [
+      {
+        "site_id": "SITE-003",
+        "name": "Dhanmondi Diagnostic Center",
+        "site_type": "clinic",
+        "distance_m": 188
+      }
+    ],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T18:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "live",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": "2025-12-01T17:18:00Z",
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 4,
+    "dma_id": "DMA-JTR-002",
+    "dma_name": "Jatrabari Kadamtali",
+    "zone_code": "JTR",
+    "lat": 23.7102,
+    "lon": 90.4431,
+    "priority_score": 0.007,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "Open suspected-leak work order without supporting meter signal",
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": 0.037,
+      "reports": 0.0,
+      "impact": 0.536
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "ok",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 14.1,
+      "night_flow_baseline_kl_h": 14.11,
+      "night_flow_uplift_pct": -0.1,
+      "apparent_loss_kl": 15.0,
+      "apparent_loss_baseline_kl": 15.2,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 1.5,
+      "min_sla_hours_remaining": 48.0,
+      "critical_sites_within_400m": 1,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 14.1 kL/h vs baseline 14.1 (-0%); apparent loss 15 vs 15 kL/day: within normal range",
+      "No citizen reports in the last 24 h",
+      "WO-9155 suspected_leak open for 1.5 d",
+      "Hospital SITE-005 (Jatrabari General Hospital) 143 m from DMA centroid",
+      "Tightest open work-order SLA: 48 h remaining"
+    ],
+    "conflicts": [
+      "WO-9155 (suspected_leak) is open 1.5 d but night flow and apparent loss show no physical-loss signal"
+    ],
+    "caveats": [
+      "Baseline is 100% generated history (see data note)",
+      "No pressure sensor feed known for this DMA (work-order signal only)",
+      "Confidence capped at medium: 100% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "partial",
+        "reason": "night flow -0% and apparent loss 15 vs 15 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "NRW analyst decides whether the open work order still needs a field visit"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "Jatrabari Kadamtali (DMA-JTR-002): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। ৪০০ মিটারের মধ্যে ১টি গুরুত্বপূর্ণ স্থাপনা আছে (Jatrabari General Hospital)। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "signals.night_flow_uplift_pct",
+        "signals.critical_sites_within_400m",
+        "critical_sites",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "F3",
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.0,
+      "hydraulic": 0.009,
+      "reports": 0.0,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.009,
+      "impact_multiplier": 0.768,
+      "priority_score": 0.007
+    },
+    "dispatchable_crew": null,
+    "crew_note": "Analyst desk review; no crew needed",
+    "work_orders": [
+      {
+        "wo_id": "WO-9155",
+        "type": "suspected_leak",
+        "status": "open",
+        "age_days": 1.5,
+        "sla_hours_remaining": 48.0,
+        "assignee_role": null
+      }
+    ],
+    "critical_sites": [
+      {
+        "site_id": "SITE-005",
+        "name": "Jatrabari General Hospital",
+        "site_type": "hospital",
+        "distance_m": 143
+      }
+    ],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 5,
+    "dma_id": "DMA-BRD-005",
+    "dma_name": "Johnson Road",
+    "zone_code": "BRD",
+    "lat": 23.724,
+    "lon": 90.4112,
+    "priority_score": 0.002,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "No unusual pattern",
+    "factors": {
+      "temporal": 0.006,
+      "hydraulic": null,
+      "reports": 0.0,
+      "impact": 0.071
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "no_data",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 8.5,
+      "night_flow_baseline_kl_h": 8.47,
+      "night_flow_uplift_pct": 0.4,
+      "apparent_loss_kl": 22.0,
+      "apparent_loss_baseline_kl": 22.4,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 8.5 kL/h vs baseline 8.5 (+0%); apparent loss 22 vs 22 kL/day: within normal range",
+      "No citizen reports in the last 24 h"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 100% generated history (see data note)",
+      "No pressure sensor or open leak work order for this DMA",
+      "Confidence capped at medium: 100% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "rejected",
+        "reason": "night flow +0% and apparent loss 22 vs 22 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "None required; re-check at next refresh"
+    ],
+    "next_step": "monitor",
+    "next_step_label": "Monitor: no action beyond routine watch",
+    "alert_bn": {
+      "text": "Johnson Road (DMA-BRD-005): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: আপাতত নিয়মিত নজরদারি; বাড়তি পদক্ষেপ দরকার নেই।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "signals.night_flow_uplift_pct",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.004,
+      "hydraulic": 0.0,
+      "reports": 0.0,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.004,
+      "impact_multiplier": 0.535,
+      "priority_score": 0.002
+    },
+    "dispatchable_crew": null,
+    "crew_note": "No crew needed",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 6,
+    "dma_id": "DMA-UTT-011",
+    "dma_name": "Uttara Sector 7",
+    "zone_code": "UTT",
+    "lat": 23.8748,
+    "lon": 90.3985,
+    "priority_score": 0.001,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "No unusual pattern",
+    "factors": {
+      "temporal": 0.001,
+      "hydraulic": null,
+      "reports": 0.0,
+      "impact": 0.093
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "no_data",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 11.2,
+      "night_flow_baseline_kl_h": 11.19,
+      "night_flow_uplift_pct": 0.1,
+      "apparent_loss_kl": 7.0,
+      "apparent_loss_baseline_kl": 8.3,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 11.2 kL/h vs baseline 11.2 (+0%); apparent loss 7 vs 8 kL/day: within normal range",
+      "No citizen reports in the last 24 h"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 100% generated history (see data note)",
+      "No pressure sensor or open leak work order for this DMA",
+      "Confidence capped at medium: 100% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "rejected",
+        "reason": "night flow +0% and apparent loss 7 vs 8 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "None required; re-check at next refresh"
+    ],
+    "next_step": "monitor",
+    "next_step_label": "Monitor: no action beyond routine watch",
+    "alert_bn": {
+      "text": "Uttara Sector 7 (DMA-UTT-011): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: আপাতত নিয়মিত নজরদারি; বাড়তি পদক্ষেপ দরকার নেই।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "signals.night_flow_uplift_pct",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.001,
+      "hydraulic": 0.0,
+      "reports": 0.0,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.001,
+      "impact_multiplier": 0.546,
+      "priority_score": 0.001
+    },
+    "dispatchable_crew": null,
+    "crew_note": "No crew needed",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 7,
+    "dma_id": "DMA-MDP-019",
+    "dma_name": "Mirpur-12 Pallabi",
+    "zone_code": "MDP",
+    "lat": 23.8221,
+    "lon": 90.3567,
+    "priority_score": 0.0,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "No unusual pattern",
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": null,
+      "reports": 0.0,
+      "impact": 0.15
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "no_data",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 16.2,
+      "night_flow_baseline_kl_h": 16.21,
+      "night_flow_uplift_pct": -0.1,
+      "apparent_loss_kl": 10.0,
+      "apparent_loss_baseline_kl": 11.8,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 16.2 kL/h vs baseline 16.2 (-0%); apparent loss 10 vs 12 kL/day: within normal range",
+      "No citizen reports in the last 24 h"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 100% generated history (see data note)",
+      "No pressure sensor or open leak work order for this DMA",
+      "Confidence capped at medium: 100% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "rejected",
+        "reason": "night flow -0% and apparent loss 10 vs 12 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "None required; re-check at next refresh"
+    ],
+    "next_step": "monitor",
+    "next_step_label": "Monitor: no action beyond routine watch",
+    "alert_bn": {
+      "text": "Mirpur-12 Pallabi (DMA-MDP-019): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: আপাতত নিয়মিত নজরদারি; বাড়তি পদক্ষেপ দরকার নেই।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "signals.night_flow_uplift_pct",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "reports": 0.0,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.0,
+      "impact_multiplier": 0.575,
+      "priority_score": 0.0
+    },
+    "dispatchable_crew": null,
+    "crew_note": "No crew needed",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  },
+  {
+    "rank": 8,
+    "dma_id": "DMA-MOT-012",
+    "dma_name": "Motijheel Commercial",
+    "zone_code": "MOT",
+    "lat": 23.7308,
+    "lon": 90.4175,
+    "priority_score": 0.0,
+    "confidence": 0.69,
+    "confidence_band": "medium",
+    "review_required": false,
+    "auto_dispatch": false,
+    "fallback": false,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "No unusual pattern",
+    "factors": {
+      "temporal": 0.0,
+      "hydraulic": null,
+      "reports": 0.0,
+      "impact": 0.03
+    },
+    "role_status": {
+      "temporal": "ok",
+      "hydraulic": "no_data",
+      "reports": "ok",
+      "impact": "ok"
+    },
+    "signals": {
+      "night_flow_kl_h": 7.1,
+      "night_flow_baseline_kl_h": 7.13,
+      "night_flow_uplift_pct": -0.4,
+      "apparent_loss_kl": 12.0,
+      "apparent_loss_baseline_kl": 12.3,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Night flow 7.1 kL/h vs baseline 7.1 (-0%); apparent loss 12 vs 12 kL/day: within normal range",
+      "No citizen reports in the last 24 h"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Baseline is 100% generated history (see data note)",
+      "No pressure sensor or open leak work order for this DMA",
+      "Confidence capped at medium: 100% of the 28-day baseline is generated history, not observed data"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "rejected",
+        "reason": "night flow -0% and apparent loss 12 vs 12 kL/day"
+      },
+      {
+        "hypothesis": "billing_artifact",
+        "verdict": "rejected",
+        "reason": "inflow moved with the loss; not a consumption-only change"
+      },
+      {
+        "hypothesis": "demand_surge",
+        "verdict": "rejected",
+        "reason": "no co-movement of consumption and inflow"
+      }
+    ],
+    "human_decisions": [
+      "None required; re-check at next refresh"
+    ],
+    "next_step": "monitor",
+    "next_step_label": "Monitor: no action beyond routine watch",
+    "alert_bn": {
+      "text": "Motijheel Commercial (DMA-MOT-012): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। রাতের প্রবাহ স্বাভাবিক সীমার মধ্যে। এই মূল্যায়নের ওপর আস্থা মাঝারি (০.৬৯)। পরবর্তী নিরাপদ পদক্ষেপ: আপাতত নিয়মিত নজরদারি; বাড়তি পদক্ষেপ দরকার নেই।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "signals.night_flow_uplift_pct",
+        "confidence_band",
+        "confidence",
+        "next_step"
+      ]
+    },
+    "rules_fired": [
+      "F7"
+    ],
+    "ledger": {
+      "temporal": 0.0,
+      "hydraulic": 0.0,
+      "reports": 0.0,
+      "corroboration": 0.0,
+      "rule_adjustment": 0.0,
+      "suspicion": 0.0,
+      "impact_multiplier": 0.515,
+      "priority_score": 0.0
+    },
+    "dispatchable_crew": null,
+    "crew_note": "No crew needed",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": "2025-12-01T00:00:00Z",
+      "metrics_flags": [
+        "ok"
+      ],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1",
+    "model_version": "temporal-rules-v1+tree-v1"
+  }
+]

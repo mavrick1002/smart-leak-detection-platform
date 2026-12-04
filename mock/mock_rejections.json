@@ -1,0 +1,116 @@
+[
+  {
+    "id": 1,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 1,
+    "reasons": [
+      "metered_consumption_kl: -50.0 is less than the minimum of 0"
+    ],
+    "raw": {
+      "dma_id": "DMA-GUL-014",
+      "ts": "2025-12-02T00:00:00Z",
+      "metered_consumption_kl": "-50.0",
+      "night_flow_kl_h": "18.9",
+      "inflow_kl": "745.0",
+      "data_quality_flags": "ok",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  },
+  {
+    "id": 2,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 2,
+    "reasons": [
+      "ts: 'not-a-timestamp' is not a valid UTC ISO-8601 timestamp"
+    ],
+    "raw": {
+      "dma_id": "DMA-GUL-014",
+      "ts": "not-a-timestamp",
+      "metered_consumption_kl": "707.0",
+      "night_flow_kl_h": "18.9",
+      "inflow_kl": "745.0",
+      "data_quality_flags": "ok",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  },
+  {
+    "id": 3,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 3,
+    "reasons": [
+      "dma_id: 'DMA-XXX-999' not found in dma_master"
+    ],
+    "raw": {
+      "dma_id": "DMA-XXX-999",
+      "ts": "2025-12-02T00:00:00Z",
+      "metered_consumption_kl": "707.0",
+      "night_flow_kl_h": "18.9",
+      "inflow_kl": "745.0",
+      "data_quality_flags": "ok",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  },
+  {
+    "id": 4,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 4,
+    "reasons": [
+      "data_quality_flags.0: 'unknown_flag' is not one of ['ok', 'estimated', 'stale', 'interpolated', 'billing_batch']"
+    ],
+    "raw": {
+      "dma_id": "DMA-DHN-003",
+      "ts": "2025-12-02T00:00:00Z",
+      "metered_consumption_kl": "382.5",
+      "night_flow_kl_h": "12.4",
+      "inflow_kl": "392.0",
+      "data_quality_flags": "unknown_flag",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  },
+  {
+    "id": 5,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 5,
+    "reasons": [
+      "metered_consumption_kl: 'abc' is not a valid number"
+    ],
+    "raw": {
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-12-02T00:00:00Z",
+      "metered_consumption_kl": "abc",
+      "night_flow_kl_h": "23.4",
+      "inflow_kl": "715.0",
+      "data_quality_flags": "ok",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  },
+  {
+    "id": 6,
+    "source_file": "invalid_ingest.csv",
+    "entity": "dma_metrics",
+    "row_number": 6,
+    "reasons": [
+      "dma_id: required field is empty"
+    ],
+    "raw": {
+      "dma_id": "",
+      "ts": "2025-12-02T00:00:00Z",
+      "metered_consumption_kl": "400.0",
+      "night_flow_kl_h": "15.0",
+      "inflow_kl": "410.0",
+      "data_quality_flags": "ok",
+      "ground_truth_tag": ""
+    },
+    "rejected_at": "2026-12-04T07:04:06Z"
+  }
+]

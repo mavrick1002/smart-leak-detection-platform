@@ -1,0 +1,847 @@
+[
+  {
+    "rank": 1,
+    "dma_id": "DMA-GUL-014",
+    "dma_name": "Mohammadpur Beribadh",
+    "zone_code": "GUL",
+    "lat": 23.7563,
+    "lon": 90.3689,
+    "priority_score": 0.88,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 13.4,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 1.0",
+      "3 raw reports with this DMA hint in 24 h",
+      "Critical site in DMA"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Mohammadpur Beribadh (DMA-GUL-014): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। একটি কাজের আদেশ ১৩ দিন ধরে খোলা। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "signals.oldest_open_wo_days",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [
+      {
+        "wo_id": "WO-8831",
+        "type": "suspected_leak",
+        "status": "open",
+        "age_days": 13.4,
+        "sla_hours_remaining": 36.0,
+        "assignee_role": "crew_lead_night"
+      }
+    ],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 2,
+    "dma_id": "DMA-JTR-002",
+    "dma_name": "Jatrabari Kadamtali",
+    "zone_code": "JTR",
+    "lat": 23.7102,
+    "lon": 90.4431,
+    "priority_score": 0.54,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 1.5,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.6",
+      "0 raw reports with this DMA hint in 24 h",
+      "Critical site in DMA"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Jatrabari Kadamtali (DMA-JTR-002): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [
+      {
+        "wo_id": "WO-9155",
+        "type": "suspected_leak",
+        "status": "open",
+        "age_days": 1.5,
+        "sla_hours_remaining": 48.0,
+        "assignee_role": null
+      }
+    ],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 3,
+    "dma_id": "DMA-MDP-007",
+    "dma_name": "Mirpur-10 Block A",
+    "zone_code": "MDP",
+    "lat": 23.8066,
+    "lon": 90.3683,
+    "priority_score": 0.54,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 6.3,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.6",
+      "0 raw reports with this DMA hint in 24 h",
+      "Critical site in DMA"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Mirpur-10 Block A (DMA-MDP-007): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [
+      {
+        "wo_id": "WO-9012",
+        "type": "pressure_survey",
+        "status": "assigned",
+        "age_days": 6.3,
+        "sla_hours_remaining": 72.0,
+        "assignee_role": "zone_engineer_mirpur"
+      }
+    ],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 4,
+    "dma_id": "DMA-DHN-003",
+    "dma_name": "Dhanmondi Rd 27 West",
+    "zone_code": "DHN",
+    "lat": 23.7461,
+    "lon": 90.3824,
+    "priority_score": 0.42,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": 2.2,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.3",
+      "0 raw reports with this DMA hint in 24 h",
+      "Critical site in DMA"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Dhanmondi Rd 27 West (DMA-DHN-003): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [
+      {
+        "wo_id": "WO-9100",
+        "type": "meter_audit",
+        "status": "open",
+        "age_days": 2.2,
+        "sla_hours_remaining": 120.0,
+        "assignee_role": null
+      }
+    ],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 5,
+    "dma_id": "DMA-BRD-005",
+    "dma_name": "Johnson Road",
+    "zone_code": "BRD",
+    "lat": 23.724,
+    "lon": 90.4112,
+    "priority_score": 0.0,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.0",
+      "0 raw reports with this DMA hint in 24 h",
+      "No critical site listed"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Johnson Road (DMA-BRD-005): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 6,
+    "dma_id": "DMA-MDP-019",
+    "dma_name": "Mirpur-12 Pallabi",
+    "zone_code": "MDP",
+    "lat": 23.8221,
+    "lon": 90.3567,
+    "priority_score": 0.0,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.0",
+      "0 raw reports with this DMA hint in 24 h",
+      "No critical site listed"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Mirpur-12 Pallabi (DMA-MDP-019): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 7,
+    "dma_id": "DMA-MOT-012",
+    "dma_name": "Motijheel Commercial",
+    "zone_code": "MOT",
+    "lat": 23.7308,
+    "lon": 90.4175,
+    "priority_score": 0.0,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.0",
+      "0 raw reports with this DMA hint in 24 h",
+      "No critical site listed"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Motijheel Commercial (DMA-MOT-012): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  },
+  {
+    "rank": 8,
+    "dma_id": "DMA-UTT-011",
+    "dma_name": "Uttara Sector 7",
+    "zone_code": "UTT",
+    "lat": 23.8748,
+    "lon": 90.3985,
+    "priority_score": 0.0,
+    "confidence": 0.25,
+    "confidence_band": "low",
+    "review_required": true,
+    "auto_dispatch": false,
+    "fallback": true,
+    "pattern": [
+      "normal"
+    ],
+    "headline": "FALLBACK ordering (rules only): fusion/model unavailable, manual review required",
+    "factors": {
+      "temporal": null,
+      "hydraulic": null,
+      "reports": null,
+      "impact": null
+    },
+    "role_status": {
+      "temporal": "down",
+      "hydraulic": "down",
+      "reports": "down",
+      "impact": "down"
+    },
+    "signals": {
+      "night_flow_kl_h": null,
+      "night_flow_baseline_kl_h": null,
+      "night_flow_uplift_pct": null,
+      "apparent_loss_kl": null,
+      "apparent_loss_baseline_kl": null,
+      "est_loss_band_kl_day": null,
+      "reports_raw_24h": 0,
+      "reports_distinct_24h": 0,
+      "reports_incidents_24h": 0,
+      "reports_raw_6h": 0,
+      "social_share": null,
+      "oldest_open_wo_days": null,
+      "min_sla_hours_remaining": null,
+      "critical_sites_within_400m": 0,
+      "pressure_event_active": false,
+      "pressure_delay_min": null
+    },
+    "evidence": [
+      "Open work-order priority hint score 0.0",
+      "0 raw reports with this DMA hint in 24 h",
+      "No critical site listed"
+    ],
+    "conflicts": [],
+    "caveats": [
+      "Fallback ranker active (fusion fault injected); no anomaly/fusion analysis"
+    ],
+    "alternatives": [
+      {
+        "hypothesis": "physical_leak",
+        "verdict": "unknown",
+        "reason": "models unavailable"
+      }
+    ],
+    "human_decisions": [
+      "Manually review every item; no dispatch recommendation is made in fallback mode"
+    ],
+    "next_step": "dma_review",
+    "next_step_label": "NRW analyst: DMA water-balance review before any dispatch",
+    "alert_bn": {
+      "text": "সতর্কতা: বিশ্লেষণ মডেল এখন অনুপলব্ধ, তাই শুধু নিয়মভিত্তিক ক্রম দেখানো হচ্ছে। Uttara Sector 7 (DMA-UTT-011): কোনো অস্বাভাবিক ধরন পাওয়া যায়নি। এই মূল্যায়নের ওপর আস্থা কম (০.২৫)। পরবর্তী নিরাপদ পদক্ষেপ: দল পাঠানোর আগে NRW বিশ্লেষক দিয়ে DMA-র পানির হিসাব পর্যালোচনা করা। মানুষের পর্যালোচনা প্রয়োজন; সিস্টেম নিজে কোনো দল পাঠায় না।",
+      "cites": [
+        "dma_name",
+        "dma_id",
+        "fallback",
+        "confidence_band",
+        "confidence",
+        "next_step",
+        "review_required"
+      ]
+    },
+    "rules_fired": [
+      "FALLBACK"
+    ],
+    "ledger": null,
+    "dispatchable_crew": null,
+    "crew_note": "Fallback mode: crew suggestions disabled",
+    "work_orders": [],
+    "critical_sites": [],
+    "data_freshness": {
+      "metrics_ts": null,
+      "metrics_flags": [],
+      "pressure_feed_status": "unknown",
+      "pressure_last_live": null,
+      "pressure_delay_min": null,
+      "reports_last_ts": null,
+      "rank_frozen_at": null
+    },
+    "as_of": "2025-12-01T18:00:00Z",
+    "policy_version": "fusion-v1.1/fallback",
+    "model_version": "none"
+  }
+]

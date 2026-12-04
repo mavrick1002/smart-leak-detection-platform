@@ -1,0 +1,597 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nrw/queue.schema.json",
+  "title": "GET /api/queue response (contract v1)",
+  "description": "Ranked investigation queue. Additive changes only: never remove or rename a field without telling the other person.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/QueueItem"
+  },
+  "$defs": {
+    "Score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "RoleState": {
+      "enum": [
+        "ok",
+        "degraded",
+        "down",
+        "no_data"
+      ]
+    },
+    "QueueItem": {
+      "type": "object",
+      "required": [
+        "rank",
+        "dma_id",
+        "dma_name",
+        "zone_code",
+        "lat",
+        "lon",
+        "priority_score",
+        "confidence",
+        "confidence_band",
+        "review_required",
+        "auto_dispatch",
+        "fallback",
+        "pattern",
+        "headline",
+        "factors",
+        "role_status",
+        "signals",
+        "evidence",
+        "conflicts",
+        "caveats",
+        "alternatives",
+        "human_decisions",
+        "next_step",
+        "next_step_label",
+        "alert_bn",
+        "rules_fired",
+        "ledger",
+        "dispatchable_crew",
+        "crew_note",
+        "work_orders",
+        "critical_sites",
+        "data_freshness",
+        "as_of",
+        "policy_version",
+        "model_version"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dma_id": {
+          "type": "string",
+          "pattern": "^DMA-[A-Z]{3}-[0-9]{3}$"
+        },
+        "dma_name": {
+          "type": "string"
+        },
+        "zone_code": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "priority_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_band": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "auto_dispatch": {
+          "const": false
+        },
+        "fallback": {
+          "type": "boolean"
+        },
+        "pattern": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "night_flow_uplift",
+              "apparent_loss_widening",
+              "report_cluster",
+              "report_cluster_unconfirmed",
+              "pressure_event",
+              "aging_work_order",
+              "billing_artifact",
+              "demand_surge",
+              "stale_data",
+              "normal"
+            ]
+          }
+        },
+        "headline": {
+          "type": "string"
+        },
+        "factors": {
+          "type": "object",
+          "required": [
+            "temporal",
+            "hydraulic",
+            "reports",
+            "impact"
+          ],
+          "properties": {
+            "temporal": {
+              "$ref": "#/$defs/Score"
+            },
+            "hydraulic": {
+              "$ref": "#/$defs/Score"
+            },
+            "reports": {
+              "$ref": "#/$defs/Score"
+            },
+            "impact": {
+              "$ref": "#/$defs/Score"
+            }
+          }
+        },
+        "role_status": {
+          "type": "object",
+          "required": [
+            "temporal",
+            "hydraulic",
+            "reports",
+            "impact"
+          ],
+          "properties": {
+            "temporal": {
+              "$ref": "#/$defs/RoleState"
+            },
+            "hydraulic": {
+              "$ref": "#/$defs/RoleState"
+            },
+            "reports": {
+              "$ref": "#/$defs/RoleState"
+            },
+            "impact": {
+              "$ref": "#/$defs/RoleState"
+            }
+          }
+        },
+        "signals": {
+          "type": "object",
+          "required": [
+            "night_flow_kl_h",
+            "night_flow_baseline_kl_h",
+            "night_flow_uplift_pct",
+            "apparent_loss_kl",
+            "apparent_loss_baseline_kl",
+            "est_loss_band_kl_day",
+            "reports_raw_24h",
+            "reports_distinct_24h",
+            "reports_incidents_24h",
+            "reports_raw_6h",
+            "social_share",
+            "oldest_open_wo_days",
+            "min_sla_hours_remaining",
+            "critical_sites_within_400m",
+            "pressure_event_active",
+            "pressure_delay_min"
+          ],
+          "properties": {
+            "night_flow_kl_h": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "night_flow_baseline_kl_h": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "night_flow_uplift_pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "apparent_loss_kl": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "apparent_loss_baseline_kl": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "est_loss_band_kl_day": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "reports_raw_24h": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reports_distinct_24h": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reports_incidents_24h": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Distinct incidents: copy clusters merged by (DMA, intent, 2 h); script-independent (fusion-v1.1)"
+            },
+            "reports_raw_6h": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "social_share": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "oldest_open_wo_days": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_sla_hours_remaining": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "critical_sites_within_400m": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "pressure_event_active": {
+              "type": "boolean"
+            },
+            "pressure_delay_min": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "hypothesis",
+              "verdict",
+              "reason"
+            ],
+            "properties": {
+              "hypothesis": {
+                "enum": [
+                  "physical_leak",
+                  "billing_artifact",
+                  "demand_surge",
+                  "report_noise",
+                  "data_staleness"
+                ]
+              },
+              "verdict": {
+                "enum": [
+                  "supported",
+                  "partial",
+                  "rejected",
+                  "unknown"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "human_decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_step": {
+          "enum": [
+            "acoustic_verify",
+            "field_verify",
+            "meter_audit_review",
+            "dma_review",
+            "monitor"
+          ]
+        },
+        "next_step_label": {
+          "type": "string"
+        },
+        "alert_bn": {
+          "type": "object",
+          "required": [
+            "text",
+            "cites"
+          ],
+          "description": "Bangla operator alert built by a fixed template from this item's own fields only (no LLM, no invented readings). `cites` lists every field the text quotes (fusion-v1.1).",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "cites": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "rules_fired": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "FALLBACK"
+            ]
+          },
+          "description": "Fusion conflict rules that fired for this item (added in fusion-v1.1). F1 reports vs flat SCADA, F2 billing artifact, F3 open WO without meter signal, F4 stale/offline feed, F5 role down, F6 strong single-source signal (review required), F7 baseline mostly generated (confidence at most medium)."
+        },
+        "ledger": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Additive score ledger (fusion-v1.1): temporal + hydraulic + reports + corroboration + rule_adjustment = suspicion; suspicion x impact_multiplier = priority_score. null in fallback mode.",
+          "required": [
+            "temporal",
+            "hydraulic",
+            "reports",
+            "corroboration",
+            "rule_adjustment",
+            "suspicion",
+            "impact_multiplier",
+            "priority_score"
+          ],
+          "properties": {
+            "temporal": {
+              "type": "number"
+            },
+            "hydraulic": {
+              "type": "number"
+            },
+            "reports": {
+              "type": "number"
+            },
+            "corroboration": {
+              "type": "number"
+            },
+            "rule_adjustment": {
+              "type": "number"
+            },
+            "suspicion": {
+              "type": "number"
+            },
+            "impact_multiplier": {
+              "type": "number"
+            },
+            "priority_score": {
+              "type": "number"
+            }
+          }
+        },
+        "dispatchable_crew": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "crew_note": {
+          "type": "string"
+        },
+        "work_orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "wo_id",
+              "type",
+              "status",
+              "age_days",
+              "sla_hours_remaining",
+              "assignee_role"
+            ],
+            "properties": {
+              "wo_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "assigned",
+                  "in_progress",
+                  "closed",
+                  "escalated"
+                ]
+              },
+              "age_days": {
+                "type": "number"
+              },
+              "sla_hours_remaining": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "assignee_role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "critical_sites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "site_id",
+              "name",
+              "site_type",
+              "distance_m"
+            ],
+            "properties": {
+              "site_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "site_type": {
+                "enum": [
+                  "school",
+                  "clinic",
+                  "hospital",
+                  "other"
+                ]
+              },
+              "distance_m": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "data_freshness": {
+          "type": "object",
+          "required": [
+            "metrics_ts",
+            "metrics_flags",
+            "pressure_feed_status",
+            "pressure_last_live",
+            "pressure_delay_min",
+            "reports_last_ts",
+            "rank_frozen_at"
+          ],
+          "properties": {
+            "metrics_ts": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metrics_flags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pressure_feed_status": {
+              "enum": [
+                "live",
+                "stale",
+                "offline",
+                "unknown"
+              ]
+            },
+            "pressure_last_live": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "pressure_delay_min": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "reports_last_ts": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "rank_frozen_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Set when the pressure feed is stale/offline: the rank is frozen on last-known data from this time instead of being dropped (fusion-v1.1)"
+            }
+          }
+        },
+        "as_of": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

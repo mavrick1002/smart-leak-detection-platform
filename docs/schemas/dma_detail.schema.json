@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /api/dma/{dma_id} - everything the DMA detail page needs",
+  "type": "object",
+  "required": ["dma", "metrics", "baseline", "reports", "work_orders", "pressure_events",
+               "critical_sites", "feed_status", "boundary", "queue_item"],
+  "properties": {
+    "dma": {
+      "type": "object",
+      "required": ["dma_id", "name", "zone_code", "centroid_lat", "centroid_lon", "population_est", "pipe_km_est"]
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "metered_consumption_kl", "night_flow_kl_h", "inflow_kl", "apparent_loss_kl", "data_quality_flags", "source", "is_intraday"],
+        "properties": {
+          "ts": { "type": "string" },
+          "metered_consumption_kl": { "type": "number" },
+          "night_flow_kl_h": { "type": "number" },
+          "inflow_kl": { "type": ["number", "null"] },
+          "apparent_loss_kl": { "type": ["number", "null"] },
+          "data_quality_flags": { "type": "array", "items": { "type": "string" } },
+          "source": { "type": "string", "description": "sample | generated | scenario_A..E | holdout" },
+          "is_intraday": { "type": "boolean" }
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["window_days", "night_flow_median", "apparent_loss_median", "generated_share"],
+      "properties": {
+        "frozen_since": { "type": ["string", "null"], "description": "Drift-onset day when the baseline is frozen during a CUSUM alarm (fusion-v1.1)" }
+      }
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["report_id", "ts", "channel", "text", "language", "language_detected", "dma_id",
+                     "mapping_method", "needs_review", "cluster_id", "is_duplicate", "intent", "incident_id"],
+        "properties": {
+          "incident_id": { "type": "string", "description": "Copy clusters merged by (DMA, intent, 2 h) (fusion-v1.1)" }
+        }
+      }
+    },
+    "work_orders": { "type": "array" },
+    "pressure_events": { "type": "array" },
+    "critical_sites": { "type": "array" },
+    "feed_status": { "type": ["object", "null"] },
+    "boundary": { "type": ["object", "null"], "description": "GeoJSON geometry or null (only 2 of 8 DMAs have polygons)" },
+    "queue_item": { "type": ["object", "null"], "description": "Same object as one element of /api/queue" }
+  }
+}
