@@ -16,7 +16,7 @@ docker compose --profile monitoring up --build
 ```
 
 The Data_Pack is built into the API image and loaded automatically on first start (the database lives
-in the `nrw_data` volume). The UI starts once the API reports ready.
+in the `nrw_data` volume). The UI starts once the API reports ready
 
 | Service | URL |
 |---|---|
